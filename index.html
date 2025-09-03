@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Immersive Lottie with Background</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: url('https://storage.googleapis.com/glide-prod.appspot.com/uploads-v2/n9Cajf1I8WqZMCAGFAN3/pub/d0PZFYM7tMSEPzwWCK63.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+  }
+
+  #animationWrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, calc(-50% - 5px)); /* moved 30px lower from previous -35px */
+    width: 140%;
+    max-width: 1080px;
+    height: auto;
+    will-change: transform;
+  }
+
+  dotlottie-wc {
+    width: 100%;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+<div id="animationWrapper">
+  <dotlottie-wc src="https://lottie.host/fc4fec81-5e74-4d87-9910-cc79d54c6aca/Mwn2ZzzbdL.lottie" autoplay loop speed="1"></dotlottie-wc>
+</div>
+
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+<script>
+  const wrapper = document.getElementById('animationWrapper');
+
+  // subtle parallax based on mouse movement
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    wrapper.style.transform = `translate(-50%, calc(-50% - 5px)) rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+
+  // device tilt for mobile
+  window.addEventListener('deviceorientation', (event) => {
+    const x = event.gamma / 10;
+    const y = event.beta / 10;
+    wrapper.style.transform = `translate(-50%, calc(-50% - 5px)) rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+</script>
+</body>
+</html>
